@@ -1,0 +1,144 @@
+/* Portada del libro - Estilo scrapbook negro */
+.book-cover {
+  width: 100%;
+  height: 100%;
+  background-color: #1a1a1a !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+
+.front-cover {
+  background: linear-gradient(145deg, #2a2a2a 0%, #1a1a1a 50%, #0a0a0a 100%) !important;
+  border-radius: 0 10px 10px 0;
+}
+
+.back-cover {
+  background: linear-gradient(145deg, #0a0a0a 0%, #1a1a1a 50%, #2a2a2a 100%) !important;
+  border-radius: 10px 0 0 10px;
+}
+
+.cover-content {
+  text-align: center;
+  color: white;
+  z-index: 2;
+  padding: 40px 30px;
+}
+
+/* Título principal "Memories" */
+.cover-title {
+  font-family: 'Dancing Script', 'Brush Script MT', cursive;
+  font-size: 3.5rem;
+  font-weight: 700;
+  margin: 0 0 15px 0;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  letter-spacing: 2px;
+}
+
+/* Nombres */
+.cover-names {
+  font-family: 'Arial', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 300;
+  letter-spacing: 6px;
+  margin: 0 0 30px 0;
+  text-transform: uppercase;
+}
+
+/* Ícono de cámara */
+.camera-icon {
+  width: 80px;
+  height: 65px;
+  margin: 0 auto 20px auto;
+}
+
+.camera-svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Subtítulo */
+.cover-subtitle {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1rem;
+  font-style: italic;
+  margin: 25px 0 0 0;
+  opacity: 0.8;
+  letter-spacing: 1px;
+}
+
+/* Lazo/cinta decorativa en la esquina */
+.cover-ribbon {
+  position: absolute;
+  right: 15px;
+  top: 15px;
+  width: 50px;
+  height: 50px;
+  overflow: hidden;
+}
+
+.cover-ribbon::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  right: -25px;
+  width: 80px;
+  height: 20px;
+  background: linear-gradient(90deg, #4a4a4a, #3a3a3a);
+  transform: rotate(45deg);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+/* Contraportada */
+.back-cover .cover-content {
+  opacity: 0.9;
+}
+
+.back-text {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.2rem;
+  font-style: italic;
+  margin: 0 0 10px 0;
+}
+
+.back-names {
+  font-family: 'Dancing Script', 'Brush Script MT', cursive;
+  font-size: 2rem;
+  margin: 0 0 20px 0;
+}
+
+.back-year {
+  font-family: 'Arial', sans-serif;
+  font-size: 1rem;
+  letter-spacing: 5px;
+  opacity: 0.7;
+}
+
+/* Textura de la portada */
+.book-cover::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  pointer-events: none;
+}
+
+/* Borde dorado sutil */
+.front-cover::after {
+  content: '';
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  right: 20px;
+  bottom: 20px;
+  border: 1px solid rgba(255, 215, 0, 0.15);
+  border-radius: 4px;
+  pointer-events: none;
+}

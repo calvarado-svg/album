@@ -1,0 +1,191 @@
+/* Páginas internas del libro */
+.photo-page {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to right, #f5f5f0 0%, #fffef9 50%, #f5f5f0 100%) !important;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* Efecto de papel */
+.photo-page::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.04' numOctaves='5' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paper)'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  pointer-events: none;
+}
+
+/* Sombra del lomo */
+.photo-page::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 30px;
+  height: 100%;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.1) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+.page-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+/* Marco de la foto */
+.photo-frame {
+  width: 85%;
+  height: 65%;
+  background: white;
+  padding: 10px;
+  box-shadow:
+    0 4px 8px rgba(0, 0, 0, 0.1),
+    0 2px 4px rgba(0, 0, 0, 0.1),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transform: rotate(-1deg);
+  transition: transform 0.3s ease;
+}
+
+.photo-frame:hover {
+  transform: rotate(0deg) scale(1.01);
+}
+
+/* Cinta adhesiva decorativa */
+.photo-frame::before {
+  content: '';
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 80px;
+  height: 25px;
+  background: rgba(255, 235, 180, 0.7);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.photo-image {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 2px;
+}
+
+/* Información de la foto */
+.photo-info {
+  margin-top: 20px;
+  text-align: center;
+  max-width: 90%;
+}
+
+.photo-title {
+  font-family: 'Georgia', serif;
+  font-size: 1.3rem;
+  color: #333;
+  margin: 0 0 8px 0;
+  font-weight: 600;
+}
+
+.photo-description {
+  font-family: 'Georgia', serif;
+  font-size: 0.95rem;
+  color: #666;
+  margin: 0 0 8px 0;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.photo-date {
+  font-family: 'Arial', sans-serif;
+  font-size: 0.8rem;
+  color: #999;
+  display: inline-block;
+  padding: 4px 12px;
+  background: rgba(0, 0, 0, 0.03);
+  border-radius: 10px;
+}
+
+/* Número de página */
+.page-number {
+  position: absolute;
+  bottom: 15px;
+  font-family: 'Georgia', serif;
+  font-size: 0.9rem;
+  color: #999;
+}
+
+/* Decoraciones de esquinas */
+.page-decoration {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border-color: rgba(180, 160, 140, 0.3);
+  border-style: solid;
+  border-width: 0;
+}
+
+.page-decoration.top-left {
+  top: 15px;
+  left: 15px;
+  border-top-width: 2px;
+  border-left-width: 2px;
+}
+
+.page-decoration.top-right {
+  top: 15px;
+  right: 15px;
+  border-top-width: 2px;
+  border-right-width: 2px;
+}
+
+.page-decoration.bottom-left {
+  bottom: 15px;
+  left: 15px;
+  border-bottom-width: 2px;
+  border-left-width: 2px;
+}
+
+.page-decoration.bottom-right {
+  bottom: 15px;
+  right: 15px;
+  border-bottom-width: 2px;
+  border-right-width: 2px;
+}
+
+/* Página vacía */
+.empty-page .page-content {
+  justify-content: center;
+}
+
+.empty-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty-message {
+  font-family: 'Georgia', serif;
+  font-size: 1.2rem;
+  color: #ccc;
+  font-style: italic;
+  text-align: center;
+}
